@@ -371,3 +371,33 @@ sqlite3 vacation_planner.db "SELECT * FROM users;"
 sqlite3 vacation_planner.db "SELECT * FROM trips;"
 sqlite3 vacation_planner.db "SELECT * FROM itineraries;"
 ```
+
+## LLM Integration
+
+The AI Vacation Planner now uses **OpenAI's GPT models** to generate intelligent, personalized itineraries.
+
+### How AI Generation Works
+
+1. **User creates a trip** with destination, days, budget, and style
+2. **System calls OpenAI API** with a carefully crafted prompt
+3. **LLM generates** a day-by-day itinerary with specific activities
+4. **Itinerary is saved** to the database
+5. **User receives** AI-generated itinerary
+
+### AI Features
+
+- **Smart Prompting**: System prompts guide the LLM to produce realistic itineraries
+- **Budget Awareness**: LLM considers budget constraints in suggestions
+- **Style Adaptation**: Different prompts for budget, luxury, family, adventure
+- **JSON Output**: Structured data ready for API responses
+- **Error Handling**: Retry logic and graceful fallbacks
+- **Token Management**: Automatic token counting and truncation
+
+### Environment Variables for LLM
+
+```env
+OPENAI_API_KEY=your-api-key
+LLM_MODEL=gpt-3.5-turbo
+LLM_TEMPERATURE=0.7
+LLM_MAX_TOKENS=2000
+```
